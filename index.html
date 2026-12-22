@@ -1,177 +1,97 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Eddie Chan</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <link
-      href="https://fonts.googleapis.com/css?family=Open+Sans:400,300,300italic,400italic,600,600italic,700,700italic"
-      rel="stylesheet"
-      type="text/css"
-    />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eddie Chan | Timeline</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 5%;max-width:1060px;background:#f7f8fa;color:#202b39;font:16px/1.55 system-ui,sans-serif}
+header{padding:54px 0 36px}
+h1{font-size:clamp(38px,6vw,58px);letter-spacing:-.055em;line-height:1.1;margin:0 0 10px}
+a{color:inherit}
+ol{padding:0;margin:0 0 40px;list-style:none}
+li{display:grid;grid-template-columns:68% 1fr}
+article{padding:4px 44px 42px 0;border-right:2px solid #ccd6df;position:relative}
+article:after{content:"";position:absolute;right:-7px;top:10px;width:8px;height:8px;border:2px solid #176092;background:#f7f8fa;border-radius:50%}
+li:first-child article:after{background:#176092}
+small{color:#176092;font-weight:650}
+h2{font-size:clamp(21px,3vw,27px);letter-spacing:-.035em;line-height:1.25;margin:6px 0 9px}
+p{margin:0;color:#526070}
+aside{padding:30px 0 30px 32px;align-self:center}
+aside p{font:italic 17px/1.45 Georgia,serif;color:#805948}
+aside p+p{margin-top:16px}
+time{display:block;font:12px system-ui;letter-spacing:.08em;color:#895e4c}
+@media(max-width:680px){
+header{padding:32px 0}
+li{display:block;border-left:2px solid #ccd6df;padding:0 0 32px 22px}
+article{padding:4px 0 0;border:0}
+article:after{left:-29px}
+aside{padding:14px 0 0}
+aside p+p{margin-top:5px}
+time{display:inline;margin-right:10px}
+}
+</style>
+</head>
+<body>
+<header><h1>Eddie Chan</h1><p>Software developer · Vancouver · <a href="https://github.com/eddiechan">GitHub ↗</a></p></header>
+<main>
+<ol aria-label="Career timeline, newest first">
+<li>
+<article class="work"><small>Jul 2021 · Shopify</small><h2>Senior Software Developer</h2><p>I built a billing system for Shopify Logistics and led the team that replaced email claims with a self-service process.</p></article>
+</li>
+<li>
+<article class="work"><small>Oct 2014 – Jun 2021 · SAP</small><h2>Senior Technical Consultant</h2><p>I helped launch online stores for Costco, Starbucks and Levi’s, and mentored students as they landed their first jobs.</p></article>
+<aside><p><time>2016</time> Became Nico’s dad</p><p><time>2015</time> Became Naomi’s dad</p></aside>
+</li>
+<li>
+<article class="work"><small>May 2009 – Oct 2014 · Elastic Path</small><h2>Team Lead &amp; Senior Software Engineer</h2><p>I led six people building and running the Google Earth, SketchUp and Maps stores. I also spoke at Google I/O and JavaOne.</p></article>
+<aside><p><time>2013</time> Married Connie</p></aside>
+</li>
+<li>
+<article class="work"><small>Jun 2007 – May 2009 · Elastic Path</small><h2>Software Engineer &amp; Scrum Master</h2><p>I led the on-site team in the UK building Virgin Media’s online store.</p></article>
+<aside><p><time>2007</time> Edmonton → Vancouver</p></aside>
+</li>
+<li>
+<article class="work"><small>Jun 2006 – Jun 2007 · TELUS</small><h2>Lead Developer</h2><p>I led the technical launch on site for a project to migrate over a million Alberta customer accounts.</p></article>
+</li>
+<li>
+<article class="work"><small>May 2004 – Sep 2005 · IBM</small><h2>Software Developer Intern</h2><p>I built utilities for DB2 at the Toronto Software Lab and led a volunteer group supporting fellow interns.</p></article>
+</li>
+<li>
+<article class="work"><small>Sep 2001 – May 2006 · University of Alberta</small><h2>Computer Science, BSc</h2><p>I studied computer science in Edmonton, minored in business and graduated with honours.</p></article>
+</li>
+</ol>
+</main>
+<script>
+const notes = document.querySelectorAll('aside p')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+let pending = false
 
-    <!-- The Timeline -->
+function updateNotes() {
+  pending = false
+  const height = window.innerHeight
+  const opacities = Array.from(notes, note => {
+    if (reduced.matches) return ''
+    const rect = note.getBoundingClientRect()
+    const distance = Math.abs((rect.top + rect.height / 2) / height - 0.5)
+    const t = Math.max(0, Math.min(1, (distance - 0.18) / 0.32))
+    return 1 - 0.75 * t * t * (3 - 2 * t)
+  })
+  notes.forEach((note, i) => { note.style.opacity = opacities[i] })
+}
 
-    <ul class="timeline">
-      <!-- Item 1 -->
-      <li>
-        <div class="direction-r">
-          <div class="flag-wrapper">
-            <span class="flag">Shopify</span>
-            <span class="time-wrapper"
-              ><span class="time">June 2021 - present</span></span
-            >
-          </div>
-          <div class="jobtitle">👨🏻‍💻 Senior Software Engineer</div>
-          <div class="desc">May 2023: Something else</div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-        </div>
-      </li>
+function scheduleUpdate() {
+  if (pending) return
+  pending = true
+  requestAnimationFrame(updateNotes)
+}
 
-      <!-- Item 2 -->
-      <li>
-        <div class="direction-l">
-          <div class="flag-wrapper">
-            <span class="flag">SAP</span>
-            <span class="time-wrapper"
-              ><span class="time">2011 - 2013</span></span
-            >
-          </div>
-          <div class="jobtitle">👨🏻‍💻 Senior Technical Consultant</div>
-          <div class="desc">
-            My first employer. All the stuff I've learned and projects I've been
-            working on.
-          </div>
-        </div>
-      </li>
-
-      <!-- Item 3 -->
-      <li>
-        <div class="direction-r">
-          <div class="flag-wrapper">
-            <span class="flag">Hybris</span>
-            <span class="time-wrapper"
-              ><span class="time">2008 - 2011</span></span
-            >
-          </div>
-          <div class="jobtitle">👨🏻‍💻 Senior Technical Consultant</div>
-          <div class="desc">
-            A description of all the lectures and courses I have taken and my
-            final degree?
-          </div>
-        </div>
-      </li>
-
-      <!-- Item 4 -->
-      <li>
-        <div class="direction-l">
-          <div class="flag-wrapper">
-            <span class="flag">Freelancer</span>
-            <span class="time-wrapper"
-              ><span class="time">2013 - present</span></span
-            >
-          </div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-          <div class="desc">May 2023: Something else</div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-        </div>
-      </li>
-
-      <!-- Item 5 -->
-      <li>
-        <div class="direction-r">
-          <div class="flag-wrapper">
-            <span class="flag">Freelancer</span>
-            <span class="time-wrapper"
-              ><span class="time">2013 - present</span></span
-            >
-          </div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-          <div class="desc">May 2023: Something else</div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-        </div>
-      </li>
-
-      <!-- Item 6 -->
-      <li>
-        <div class="direction-l">
-          <div class="flag-wrapper">
-            <span class="flag">Freelancer</span>
-            <span class="time-wrapper"
-              ><span class="time">2013 - present</span></span
-            >
-          </div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-          <div class="desc">May 2023: Something else</div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-        </div>
-      </li>
-
-      <!-- Item 7 -->
-      <li>
-        <div class="direction-r">
-          <div class="flag-wrapper">
-            <span class="flag">Freelancer</span>
-            <span class="time-wrapper"
-              ><span class="time">2013 - present</span></span
-            >
-          </div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-          <div class="desc">May 2023: Something else</div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-          <div class="desc">
-            My current employment. Way better than the position before!
-          </div>
-        </div>
-      </li>
-    </ul>
-  </body>
+window.addEventListener('scroll', scheduleUpdate, {passive: true})
+window.addEventListener('resize', scheduleUpdate)
+window.addEventListener('pageshow', scheduleUpdate)
+reduced.addEventListener('change', scheduleUpdate)
+updateNotes()
+</script>
+</body>
 </html>
